@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flor de un instante</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to top, #1a1a2e 80%, #16213e 100%);
+            overflow: hidden;
+            height: 100vh;
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        #canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            filter: drop-shadow(0 0 16px #fff8) drop-shadow(0 0 32px #e0c3fc88);
+        }
+        #subtitulos {
+            position: absolute;
+            bottom: 40px;
+            width: 100vw;
+            text-align: center;
+            font-size: 2em;
+            color: #000; 
+            text-shadow: 0 0 16px #000000, 2px 2px 8px #000, 0 0 32px #fff;
+            z-index: 2;
+            padding: 0 20px;
+            font-family: 'Dancing Script', cursive, 'Segoe UI', sans-serif;
+            letter-spacing: 2px;
+            opacity: 0;
+            transition: opacity 1.2s cubic-bezier(.4,0,.2,1);
+        }
+        #playButton {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 3;
+            background: linear-gradient(135deg,#ff9ec5,#b5ead7);
+            color: #16213e;
+            border: none;
+            padding: 10px 16px;
+            font-size: 1rem;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+            backdrop-filter: blur(6px);
+        }
+        #playButton:disabled {
+            opacity: 0.6;
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+    <div id="subtitulos"></div>
+    <button id="playButton" aria-label="Reproducir audio y subtítulos">Reproducir</button>
+    <script src="Soniar.js"></script>
+</body>
+</html>
